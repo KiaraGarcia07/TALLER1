@@ -1,0 +1,102 @@
+#include <stdio.h>
+#include <string.h> 
+
+// Prototipos de las funciones que vamos a usar
+void pedirPuntajes(int arreglo[], int total);
+void mostrarArreglo(int arreglo[], int total);
+void ordenarMenorAMayor(int arreglo[], int total);
+void ordenarMayorAMenor(int arreglo[], int total);
+
+int main() {
+    
+    const int TOTAL_EQUIPOS = 8;
+    int puntajes[TOTAL_EQUIPOS];
+    int puntajes_copia[TOTAL_EQUIPOS]; 
+
+    // 1. Pedimos los datos al usuario
+    pedirPuntajes(puntajes, TOTAL_EQUIPOS);
+
+    // Hacemos una copia del arreglo original para usarla en el segundo ordenamiento
+    memcpy(puntajes_copia, puntajes, TOTAL_EQUIPOS * sizeof(int));
+
+    // Mostramos los números tal como se ingresaron
+    printf("\nOk, los puntajes que metiste son:\n");
+    mostrarArreglo(puntajes, TOTAL_EQUIPOS);
+
+    ordenarMenorAMayor(puntajes, TOTAL_EQUIPOS);
+
+    ordenarMayorAMenor(puntajes_copia, TOTAL_EQUIPOS);
+
+    printf("\n¡Listo! Terminamos de ordenar todo.\n");
+    return 0;
+}
+
+
+void pedirPuntajes(int arreglo[], int total) {
+    printf("Hola! Por favor, ingresa los puntajes de los %d equipos.\n", total);
+    for (int i = 0; i < total; i++) {
+        printf("Puntaje del equipo %d: ", i + 1);
+        scanf("%d", &arreglo[i]);
+    }
+}
+
+void mostrarArreglo(int arreglo[], int total) {
+    for (int i = 0; i < total; i++) {
+        printf("%d ", arreglo[i]);
+    }
+    printf("\n");
+}
+
+
+void ordenarMenorAMayor(int arreglo[], int total) {
+    printf("\n===================================================\n");
+    printf("== Ordenando de Menor a Mayor (paso a paso) ==\n");
+    printf("===================================================\n");
+
+
+    for (int i = 0; i < total - 1; i++) {
+        
+        for (int j = 0; j < total - i - 1; j++) {
+            
+            if (arreglo[j] > arreglo[j + 1]) {
+                
+                printf("Cambiando %d y %d -> ", arreglo[j], arreglo[j+1]);
+
+                int aux = arreglo[j]; // Guardo el primer número en una variable 
+                arreglo[j] = arreglo[j + 1]; // Pongo el segundo número en el lugar del primero
+                arreglo[j + 1] = aux; // Pongo el número que guardé en el lugar del segundo
+
+                // Muestro cómo quedó el arreglo después del cambio
+                mostrarArreglo(arreglo, total);
+            }
+        }
+    }
+    printf("\n--> ¡Arreglo ordenado de menor a mayor! Asi quedo:\n");
+    mostrarArreglo(arreglo, total);
+}
+
+void ordenarMayorAMenor(int arreglo[], int total) {
+    printf("\n==================================================\n");
+    printf("== Ordenando de Mayor a Menor (paso a paso) ==\n");
+    printf("==================================================\n");
+
+    
+    for (int i = 0; i < total - 1; i++) {
+        for (int j = 0; j < total - i - 1; j++) {
+    
+            if (arreglo[j] < arreglo[j + 1]) {
+                // Si es menor, los cambiamos para que los grandes vayan primero
+                 printf("Cambiando %d y %d -> ", arreglo[j], arreglo[j+1]);
+
+                int aux = arreglo[j];
+                arreglo[j] = arreglo[j + 1];
+                arreglo[j + 1] = aux;
+
+                mostrarArreglo(arreglo, total);
+            }
+        }
+    }
+    printf("\n--> ¡Arreglo ordenado de mayor a menor! Asi quedo:\n");
+    mostrarArreglo(arreglo, total);
+}
+//KIARA MARCELA GARCIA CAICEDO
